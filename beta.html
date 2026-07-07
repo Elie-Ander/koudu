@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vos retours — KOUDU AI (bêta)</title>
+  <meta name="description" content="Formulaire de retours pour les bêta-testeurs de l'extension KOUDU AI.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F2F2F7; color: #1C1C1E; line-height: 1.6; font-size: 16px;
+      padding-bottom: 50px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #7C3AED, #A855F7);
+      color: #fff; padding: 44px 24px; text-align: center;
+    }
+    .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+    .hero p { opacity: 0.92; font-size: 15px; max-width: 520px; margin: 0 auto; }
+    .wrap { max-width: 640px; margin: -22px auto 0; padding: 0 18px; }
+    .card {
+      background: #fff; border-radius: 18px; padding: 28px 26px;
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.08);
+    }
+    .field { margin-bottom: 22px; }
+    label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 8px; color: #1C1C1E; }
+    label .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%; background: #EDE9FE; color: #7C3AED;
+      font-size: 12px; font-weight: 700; margin-right: 8px; vertical-align: middle;
+    }
+    .hint { font-weight: 400; font-size: 13px; color: #8E8E93; display: block; margin-top: 2px; margin-left: 30px; }
+    input[type="text"], input[type="email"], textarea, select {
+      width: 100%; padding: 11px 14px; border: 1px solid #E5E5EA; border-radius: 12px;
+      font-size: 15px; font-family: inherit; color: #1C1C1E; background: #FAFAFC; outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #7C3AED; background: #fff; }
+    textarea { min-height: 80px; resize: vertical; }
+    .row2 { display: flex; gap: 12px; }
+    .row2 .field { flex: 1; }
+    .stars { display: flex; gap: 6px; }
+    .star {
+      font-size: 30px; cursor: pointer; color: #D1D1D6; transition: transform 0.1s ease, color 0.1s ease;
+      user-select: none;
+    }
+    .star:hover { transform: scale(1.15); }
+    .star.on { color: #FBBF24; }
+    button.submit {
+      width: 100%; margin-top: 8px; padding: 15px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #7C3AED, #A855F7); color: #fff;
+      font-size: 16px; font-weight: 700; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    button.submit:hover { transform: translateY(-2px); }
+    button.submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .success {
+      display: none; text-align: center; padding: 40px 20px;
+    }
+    .success .check {
+      width: 64px; height: 64px; border-radius: 50%; background: #EDE9FE;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;
+      font-size: 32px;
+    }
+    .success h2 { color: #7C3AED; font-size: 22px; margin-bottom: 8px; }
+    .success p { color: #6B7280; font-size: 15px; }
+    .err { color: #DC2626; font-size: 14px; margin-top: 10px; text-align: center; display: none; }
+    footer { text-align: center; padding: 24px; font-size: 13px; color: #8E8E93; }
+    footer a { color: #7C3AED; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Merci d'être bêta-testeur 🙌</h1>
+    <p>Ton avis façonne KOUDU AI. 3 minutes pour nous dire ce qui marche, ce qui coince, et ce qu'on peut améliorer.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="card" id="form-card">
+      <form id="beta-form">
+        <div class="row2">
+          <div class="field">
+            <label>Ton prénom</label>
+            <input type="text" id="prenom" placeholder="Elie" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>Ton email</label>
+            <input type="email" id="email" placeholder="toi@email.com" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label><span class="num">1</span>As-tu réussi à générer ton premier commentaire en moins de 2 minutes ?
+            <span class="hint">Facilité de démarrage.</span>
+          </label>
+          <select id="q1">
+            <option value="">Choisis une réponse…</option>
+            <option>Oui, tout de suite</option>
+            <option>Oui, mais j'ai cherché un peu</option>
+            <option>Non, j'ai eu du mal</option>
+            <option>Non, je n'ai pas réussi</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label><span class="num">2</span>Qu'est-ce qui t'a bloqué ou agacé ?
+            <span class="hint">Sois franc, c'est le plus utile pour nous.</span>
+          </label>
+          <textarea id="q2" placeholder="Ex : je ne trouvais pas le bouton, un texte peu clair…"></textarea>
+        </div>
+
+        <div class="field">
+          <label><span class="num">3</span>Explique KOUDU en une phrase, avec tes mots.
+            <span class="hint">Comment tu le décrirais à un collègue.</span>
+          </label>
+          <textarea id="q3" placeholder="KOUDU, c'est…"></textarea>
+        </div>
+
+        <div class="field">
+          <label><span class="num">4</span>À quel prix mensuel ce serait une évidence ? Et à quel prix trop cher ?
+            <span class="hint">Aide-nous à fixer le juste prix.</span>
+          </label>
+          <textarea id="q4" placeholder="Ex : évident à 8€, trop cher au-dessus de 20€…"></textarea>
+        </div>
+
+        <div class="field">
+          <label><span class="num">5</span>Le recommanderais-tu à un collègue ? Pourquoi ?
+            <span class="hint">Ta réponse honnête.</span>
+          </label>
+          <textarea id="q5" placeholder="Oui / Non, parce que…"></textarea>
+        </div>
+
+        <div class="field">
+          <label><span class="num">6</span>Une idée, une fonctionnalité qui te manque, un truc à améliorer ?
+            <span class="hint">Champ libre — dis-nous tout ce qui te passe par la tête.</span>
+          </label>
+          <textarea id="q6" placeholder="Ex : j'aimerais pouvoir…, ce serait top si…"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Ta note globale sur KOUDU</label>
+          <div class="stars" id="stars">
+            <span class="star" data-v="1">★</span>
+            <span class="star" data-v="2">★</span>
+            <span class="star" data-v="3">★</span>
+            <span class="star" data-v="4">★</span>
+            <span class="star" data-v="5">★</span>
+          </div>
+        </div>
+
+        <button type="submit" class="submit" id="submit-btn">Envoyer mes retours</button>
+        <div class="err" id="err">Une erreur est survenue. Réessaie dans un instant.</div>
+      </form>
+    </div>
+
+    <div class="card success" id="success">
+      <div class="check">✓</div>
+      <h2>Merci infiniment !</h2>
+      <p>Tes retours sont bien enregistrés. Ils comptent énormément pour la suite de KOUDU AI. 💜</p>
+    </div>
+  </div>
+
+  <footer>KOUDU AI — LinkedIn Boost · <a href="https://koudu.tech">koudu.tech</a></footer>
+
+  <script>
+    const SUPABASE_URL = 'https://uclgivsjbjcdmesvravt.supabase.co';
+    const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjbGdpdnNqYmpjZG1lc3ZyYXZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3MTY1NzcsImV4cCI6MjA5ODI5MjU3N30.pPD5DIy1dRi3kOw4goXdJMj56hlN3oTzLqRCNyBL11A';
+    let note = 0;
+    const stars = document.querySelectorAll('.star');
+    stars.forEach(s => s.addEventListener('click', () => {
+      note = parseInt(s.dataset.v);
+      stars.forEach(x => x.classList.toggle('on', parseInt(x.dataset.v) <= note));
+    }));
+
+    document.getElementById('beta-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const err = document.getElementById('err');
+      err.style.display = 'none';
+      btn.disabled = true; btn.textContent = 'Envoi…';
+      const payload = {
+        prenom: document.getElementById('prenom').value.trim() || null,
+        email: document.getElementById('email').value.trim() || null,
+        q1_activation: document.getElementById('q1').value || null,
+        q2_friction: document.getElementById('q2').value.trim() || null,
+        q3_positionnement: document.getElementById('q3').value.trim() || null,
+        q4_prix: document.getElementById('q4').value.trim() || null,
+        q5_reco: document.getElementById('q5').value.trim() || null,
+        q6_idees: document.getElementById('q6').value.trim() || null,
+        note_globale: note || null
+      };
+      try {
+        const r = await fetch(SUPABASE_URL + '/rest/v1/beta_feedback', {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_ANON,
+            'Authorization': 'Bearer ' + SUPABASE_ANON,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!r.ok) throw new Error('http ' + r.status);
+        document.getElementById('form-card').style.display = 'none';
+        document.getElementById('success').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (ex) {
+        err.style.display = 'block';
+        btn.disabled = false; btn.textContent = 'Envoyer mes retours';
+      }
+    });
+  </script>
+</body>
+</html>
