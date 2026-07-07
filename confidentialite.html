@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politique de confidentialité — KOUDU AI</title>
+  <meta name="description" content="Politique de confidentialité de l'extension Chrome KOUDU AI - LinkedIn Boost.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F2F2F7; color: #1C1C1E; line-height: 1.7; font-size: 16px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #7C3AED, #A855F7);
+      color: #fff; padding: 48px 24px; text-align: center;
+    }
+    .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .hero p { opacity: 0.9; font-size: 14px; }
+    .wrap { max-width: 760px; margin: -24px auto 40px; padding: 0 20px; }
+    .card {
+      background: #fff; border-radius: 18px; padding: 36px 40px;
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.08);
+    }
+    h2 { font-size: 19px; color: #7C3AED; margin: 30px 0 10px; }
+    h2:first-child { margin-top: 0; }
+    p, li { font-size: 15px; color: #3A3A3C; margin-bottom: 10px; }
+    ul { padding-left: 22px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+    strong { color: #1C1C1E; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+    th { background: #F7F5FD; color: #7C3AED; text-align: left; padding: 10px 12px; border-bottom: 2px solid #EDE9FE; }
+    td { padding: 10px 12px; border-bottom: 1px solid #F2F2F7; color: #3A3A3C; vertical-align: top; }
+    .note {
+      background: #F7F5FD; border: 1px solid #EDE9FE; border-radius: 12px;
+      padding: 14px 18px; font-size: 14px; margin: 16px 0;
+    }
+    a { color: #7C3AED; }
+    footer { text-align: center; padding: 24px; font-size: 13px; color: #8E8E93; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Politique de confidentialité</h1>
+    <p>KOUDU AI — LinkedIn Boost · Dernière mise à jour : 7 juillet 2026</p>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+
+      <h2>1. Qui sommes-nous</h2>
+      <p>KOUDU AI — LinkedIn Boost (« KOUDU », « nous ») est une extension Chrome éditée par <strong>Elie Anderson</strong>. Elle aide ses utilisateurs à créer des commentaires et des publications de qualité sur LinkedIn grâce à l'intelligence artificielle.</p>
+      <p>Contact pour toute question relative à vos données : <a href="mailto:supportclient@koudu.tech">supportclient@koudu.tech</a></p>
+
+      <h2>2. Le principe : vos données restent chez vous</h2>
+      <p>KOUDU est conçu selon le principe de <strong>minimisation des données</strong>. La quasi-totalité de vos informations (préférences, notes, favoris, historique, conversations avec le coach, statistiques, clés API personnelles) est stockée <strong>localement dans votre navigateur</strong> (stockage Chrome) et ne quitte jamais votre appareil, sauf ce qui est strictement nécessaire décrit ci-dessous.</p>
+      <p>Nous ne vendons aucune donnée. Nous n'affichons aucune publicité. Nous n'utilisons aucun traceur publicitaire ni outil d'analyse tiers.</p>
+
+      <h2>3. Les données que nous traitons</h2>
+      <table>
+        <tr><th>Donnée</th><th>Pourquoi</th><th>Où</th></tr>
+        <tr>
+          <td><strong>Adresse email</strong></td>
+          <td>Créer votre compte et vous envoyer un code de connexion à usage unique (aucun mot de passe). Suivre votre abonnement et votre quota mensuel.</td>
+          <td>Serveurs Supabase (Union européenne possible selon région du projet), envoi des emails via Resend.</td>
+        </tr>
+        <tr>
+          <td><strong>Prénom</strong> (facultatif)</td>
+          <td>Personnaliser uniquement les réponses du coach IA. Vous pouvez le modifier ou ne pas le fournir.</td>
+          <td>Stockage local de votre navigateur uniquement.</td>
+        </tr>
+        <tr>
+          <td><strong>Compteur d'utilisation</strong> (nombre de générations, plan d'abonnement)</td>
+          <td>Appliquer les quotas de votre formule (Free, Pro, MAX).</td>
+          <td>Serveurs Supabase, associé à votre compte.</td>
+        </tr>
+        <tr>
+          <td><strong>Texte soumis à l'IA</strong> (post à commenter, brouillon à optimiser, question au coach)</td>
+          <td>Générer la réponse demandée. Transmis de façon chiffrée (HTTPS) à nos fournisseurs d'IA (OpenAI, et Anthropic en secours) via notre serveur relais. <strong>Nous ne conservons pas ces textes</strong> ; les fournisseurs d'IA les traitent selon leurs propres politiques API (sans entraînement de modèles sur les données API).</td>
+          <td>Transit uniquement — pas de stockage par KOUDU.</td>
+        </tr>
+        <tr>
+          <td><strong>Adresse IP</strong></td>
+          <td>Limitation technique du débit (anti-abus) sur notre serveur relais.</td>
+          <td>Mémoire temporaire, non conservée.</td>
+        </tr>
+        <tr>
+          <td><strong>Données de paiement</strong> (abonnés)</td>
+          <td>Gérer votre abonnement. Le paiement est traité par <strong>Stripe</strong> : nous n'avons jamais accès à votre numéro de carte.</td>
+          <td>Stripe (certifié PCI-DSS).</td>
+        </tr>
+      </table>
+
+      <div class="note">
+        <strong>Ce que KOUDU ne fait pas :</strong> pas de lecture de vos messages privés LinkedIn, pas de collecte de votre historique de navigation, pas de publication automatique en votre nom, pas de revente de données, pas de publicité ciblée.
+      </div>
+
+      <h2>4. Permissions de l'extension</h2>
+      <ul>
+        <li><strong>Accès à linkedin.com uniquement</strong> : afficher les boutons KOUDU dans les zones de commentaire et de publication. L'extension ne fonctionne sur aucun autre site.</li>
+        <li><strong>Stockage</strong> : sauvegarder vos réglages, notes et historique localement.</li>
+        <li><strong>Alarmes</strong> : maintenir le service actif en arrière-plan (fonctionnement technique de Chrome).</li>
+      </ul>
+
+      <h2>5. Durées de conservation</h2>
+      <ul>
+        <li><strong>Historique de générations</strong> : stocké localement, purge automatique (10 jours en Free, 60 jours en Pro, 12 mois en MAX).</li>
+        <li><strong>Compte (email, quota, plan)</strong> : tant que votre compte existe. Supprimable sur simple demande.</li>
+        <li><strong>Données locales</strong> : supprimées si vous désinstallez l'extension ou videz le stockage de votre navigateur.</li>
+      </ul>
+
+      <h2>6. Vos droits (RGPD)</h2>
+      <p>Conformément au Règlement général sur la protection des données, vous disposez des droits d'accès, de rectification, d'effacement, de portabilité et d'opposition sur vos données personnelles.</p>
+      <p>Pour les exercer : écrivez à <a href="mailto:supportclient@koudu.tech">supportclient@koudu.tech</a> depuis l'adresse email de votre compte. Nous répondons sous 30 jours. Vous pouvez également introduire une réclamation auprès de votre autorité de contrôle (en France : la CNIL).</p>
+
+      <h2>7. Sous-traitants</h2>
+      <table>
+        <tr><th>Service</th><th>Rôle</th></tr>
+        <tr><td>Supabase</td><td>Base de données du compte et authentification par email</td></tr>
+        <tr><td>OpenAI / Anthropic</td><td>Génération des textes par IA (transit uniquement)</td></tr>
+        <tr><td>Resend</td><td>Envoi des codes de connexion par email</td></tr>
+        <tr><td>Stripe</td><td>Paiement des abonnements</td></tr>
+        <tr><td>Hostinger</td><td>Hébergement du site koudu.tech</td></tr>
+      </table>
+
+      <h2>8. Sécurité</h2>
+      <p>Toutes les communications sont chiffrées (HTTPS/TLS). Les clés d'accès aux services d'IA sont détenues côté serveur, jamais dans l'extension. Vos éventuelles clés API personnelles (Mode Expert) restent stockées localement sur votre appareil et ne nous sont jamais transmises.</p>
+
+      <h2>9. Mineurs</h2>
+      <p>KOUDU s'adresse aux professionnels et n'est pas destiné aux personnes de moins de 16 ans.</p>
+
+      <h2>10. Indépendance</h2>
+      <p>KOUDU AI est un outil indépendant. Il n'est ni affilié, ni approuvé, ni sponsorisé par LinkedIn Corporation ou Microsoft.</p>
+
+      <h2>11. Évolutions de cette politique</h2>
+      <p>En cas de modification substantielle, la date de mise à jour en haut de cette page sera actualisée et les changements importants seront signalés dans l'extension.</p>
+
+    </div>
+  </div>
+
+  <footer>KOUDU AI — LinkedIn Boost · <a href="https://koudu.tech">koudu.tech</a> · <a href="mailto:supportclient@koudu.tech">supportclient@koudu.tech</a></footer>
+</body>
+</html>
